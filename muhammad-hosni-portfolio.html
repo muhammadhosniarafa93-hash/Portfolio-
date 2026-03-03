@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Muhammad Hosni — Content Writer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --ink: #0d0d0d;
+    --paper: #f5f0e8;
+    --cream: #ede7d6;
+    --accent: #c8522a;
+    --accent-soft: #e8c4b4;
+    --muted: #7a6f62;
+    --card: #ffffff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ---- NOISE TEXTURE OVERLAY ---- */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.5;
+  }
+
+  /* ---- NAV ---- */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.4rem 5vw;
+    background: rgba(245,240,232,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(200,82,42,0.12);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ---- HERO ---- */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 5vw 5rem;
+    gap: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    right: -10%;
+    top: 10%;
+    width: 55vw;
+    height: 80vh;
+    background: radial-gradient(ellipse at center, var(--accent-soft) 0%, transparent 70%);
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.9rem;
+    border-radius: 2px;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5.5vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-tagline {
+    font-size: 1.05rem;
+    color: var(--muted);
+    line-height: 1.65;
+    margin-top: 1.5rem;
+    max-width: 480px;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2.5rem;
+    flex-wrap: wrap;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    padding: 0.85rem 2rem;
+    border: none;
+    border-radius: 3px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: #a8401e; transform: translateY(-1px); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--ink);
+    padding: 0.85rem 2rem;
+    border: 1.5px solid var(--ink);
+    border-radius: 3px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+
+  .stat {
+    border-top: 1.5px solid var(--accent);
+    padding-top: 0.8rem;
+  }
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .stat-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 0.2rem;
+  }
+
+  .hero-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 1s 0.3s ease both;
+  }
+
+  .hero-card-stack {
+    position: relative;
+    width: 340px;
+    height: 420px;
+  }
+
+  .stack-card {
+    position: absolute;
+    width: 300px;
+    background: var(--card);
+    border-radius: 6px;
+    padding: 2rem;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+  }
+
+  .stack-card:nth-child(1) { top: 0; left: 20px; transform: rotate(-4deg); background: var(--cream); }
+  .stack-card:nth-child(2) { top: 30px; left: 0; transform: rotate(2deg); }
+  .stack-card:nth-child(3) { top: 20px; left: 10px; }
+
+  .card-tag {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 0.7rem;
+  }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.35;
+    margin-bottom: 0.8rem;
+  }
+
+  .card-excerpt {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1.2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--cream);
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+
+  /* ---- SECTION BASE ---- */
+  section { padding: 6rem 5vw; }
+
+  .section-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 0.8rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    max-width: 560px;
+  }
+
+  /* ---- SERVICES ---- */
+  #services {
+    background: var(--ink);
+    color: var(--paper);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #services::before {
+    content: '';
+    position: absolute;
+    top: -30%;
+    left: -10%;
+    width: 60vw;
+    height: 80vh;
+    background: radial-gradient(ellipse, rgba(200,82,42,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  #services .section-title { color: var(--paper); max-width: 100%; }
+  #services .section-label { color: var(--accent); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5px;
+    margin-top: 3.5rem;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .service-item {
+    padding: 2.5rem 2rem;
+    background: var(--ink);
+    transition: background 0.25s;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-item:hover { background: #161616; }
+
+  .service-item:hover .service-arrow { opacity: 1; transform: translateX(0); }
+
+  .service-icon {
+    font-size: 2rem;
+    margin-bottom: 1.2rem;
+    display: block;
+  }
+
+  .service-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--paper);
+    margin-bottom: 0.8rem;
+  }
+
+  .service-desc {
+    font-size: 0.84rem;
+    color: rgba(245,240,232,0.55);
+    line-height: 1.7;
+  }
+
+  .service-arrow {
+    position: absolute;
+    bottom: 2rem;
+    right: 2rem;
+    color: var(--accent);
+    font-size: 1.2rem;
+    opacity: 0;
+    transform: translateX(-6px);
+    transition: all 0.2s;
+  }
+
+  /* ---- PORTFOLIO ---- */
+  #portfolio { background: var(--paper); }
+
+  .portfolio-intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+
+  .articles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .article-card {
+    background: var(--card);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.05);
+    transition: transform 0.25s, box-shadow 0.25s;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .article-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(0,0,0,0.1);
+  }
+
+  .article-header {
+    padding: 2rem 2rem 1.2rem;
+    border-bottom: 1px solid var(--cream);
+  }
+
+  .article-niche {
+    display: inline-block;
+    background: var(--cream);
+    color: var(--accent);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.7rem;
+    border-radius: 2px;
+    margin-bottom: 1rem;
+  }
+
+  .article-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.35;
+    margin-bottom: 0.8rem;
+  }
+
+  .article-excerpt {
+    font-size: 0.84rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .article-body {
+    padding: 1.5rem 2rem 2rem;
+    flex: 1;
+  }
+
+  .article-body p {
+    font-size: 0.84rem;
+    color: #444;
+    line-height: 1.8;
+    margin-bottom: 0.9rem;
+  }
+
+  .article-body p:last-child { margin-bottom: 0; }
+
+  .article-footer {
+    padding: 1rem 2rem;
+    background: var(--cream);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  .read-more {
+    color: var(--accent);
+    font-weight: 500;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.78rem;
+    transition: gap 0.2s;
+    cursor: pointer;
+  }
+
+  .read-more:hover { gap: 0.6rem; }
+
+  /* ---- ABOUT ---- */
+  #about {
+    background: var(--cream);
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .about-left { position: relative; }
+
+  .about-quote-block {
+    background: var(--card);
+    padding: 2.5rem;
+    border-radius: 4px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.06);
+    border-left: 4px solid var(--accent);
+    position: relative;
+  }
+
+  .about-quote-block blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  .about-quote-block cite {
+    display: block;
+    margin-top: 1rem;
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-style: normal;
+  }
+
+  .skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 2rem;
+  }
+
+  .skill-tag {
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 0.75rem;
+    padding: 0.45rem 1rem;
+    border-radius: 2px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+  }
+
+  .about-text p {
+    font-size: 0.95rem;
+    color: #444;
+    line-height: 1.85;
+    margin-bottom: 1.2rem;
+  }
+
+  /* ---- CONTACT ---- */
+  #contact {
+    background: var(--ink);
+    color: var(--paper);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #contact::after {
+    content: '';
+    position: absolute;
+    bottom: -40%;
+    right: -10%;
+    width: 60vw;
+    height: 80vh;
+    background: radial-gradient(ellipse, rgba(200,82,42,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  #contact .section-title {
+    color: var(--paper);
+    margin: 0 auto 1rem;
+    text-align: center;
+    max-width: 600px;
+  }
+
+  #contact .section-label { text-align: center; }
+
+  .contact-sub {
+    color: rgba(245,240,232,0.55);
+    font-size: 0.95rem;
+    margin-bottom: 3rem;
+    line-height: 1.7;
+  }
+
+  .contact-methods {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-bottom: 3.5rem;
+  }
+
+  .contact-chip {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 0.85rem 1.5rem;
+    border-radius: 4px;
+    color: var(--paper);
+    text-decoration: none;
+    font-size: 0.88rem;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .contact-chip:hover {
+    background: rgba(200,82,42,0.15);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .contact-chip span { font-size: 1.1rem; }
+
+  /* ---- FOOTER ---- */
+  footer {
+    background: #080808;
+    color: rgba(245,240,232,0.35);
+    text-align: center;
+    padding: 1.8rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+  }
+
+  footer strong { color: var(--accent); }
+
+  /* ---- ANIMATIONS ---- */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  /* ---- DIVIDER ---- */
+  .serif-divider {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    color: var(--accent-soft);
+    line-height: 1;
+    margin: 2.5rem 0;
+  }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; text-align: center; }
+    .hero-visual { display: none; }
+    .hero-actions { justify-content: center; }
+    .hero-stats { justify-items: center; }
+    #about { grid-template-columns: 1fr; gap: 3rem; }
+    .portfolio-intro { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Muhammad Hosni</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#portfolio">Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <span class="hero-badge">Freelance Content Writer · 1 Year Experience</span>
+    <h1>Words that <em>move</em> people & <em>rank</em> on Google.</h1>
+    <p class="hero-tagline">Crafting content that ranks, resonates & drives results — for brands in Marketing, Business & Technology.</p>
+    <div class="hero-actions">
+      <a href="#portfolio" class="btn-primary">See My Work</a>
+      <a href="#contact" class="btn-secondary">Get in Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-number">1+</div>
+        <div class="stat-label">Year of Experience</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">4</div>
+        <div class="stat-label">Content Types</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">2</div>
+        <div class="stat-label">Core Industries</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-card-stack">
+      <div class="stack-card">
+        <div class="card-tag">SEO Article</div>
+        <div class="card-title">5 Digital Marketing Trends Reshaping 2025</div>
+        <div class="card-excerpt">From AI-powered personalization to zero-click search strategies...</div>
+      </div>
+      <div class="stack-card">
+        <div class="card-tag">Ad Copywriting</div>
+        <div class="card-title">SaaS product launch — conversion-focused copy</div>
+        <div class="card-excerpt">Stop paying for clicks that don't convert. Here's what changes everything...</div>
+      </div>
+      <div class="stack-card">
+        <div class="card-tag">Blog Post · Technology</div>
+        <div class="card-title">How AI Is Changing the Way We Create Content</div>
+        <div class="card-excerpt">The tools have changed. The fundamentals haven't. Here's what great content still requires...</div>
+        <div class="card-meta">
+          <span>Muhammad Hosni</span>
+          <span>8 min read</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <p class="section-label">What I Do</p>
+  <h2 class="section-title">Content solutions built to perform.</h2>
+
+  <div class="services-grid">
+    <div class="service-item">
+      <span class="service-icon">✍️</span>
+      <div class="service-name">Blog Posts & Articles</div>
+      <p class="service-desc">Long-form, research-backed content written to educate your audience and establish your brand as a trusted authority in your niche.</p>
+      <span class="service-arrow">→</span>
+    </div>
+    <div class="service-item">
+      <span class="service-icon">🎯</span>
+      <div class="service-name">Copywriting & Ads</div>
+      <p class="service-desc">Persuasive, conversion-focused copy for landing pages, ad campaigns, and product pages that turn visitors into customers.</p>
+      <span class="service-arrow">→</span>
+    </div>
+    <div class="service-item">
+      <span class="service-icon">📲</span>
+      <div class="service-name">Social Media Content</div>
+      <p class="service-desc">Scroll-stopping captions, posts, and content calendars crafted for LinkedIn, Instagram, and beyond — built for engagement.</p>
+      <span class="service-arrow">→</span>
+    </div>
+    <div class="service-item">
+      <span class="service-icon">🔍</span>
+      <div class="service-name">SEO Content Writing</div>
+      <p class="service-desc">Content optimized for search engines without sacrificing readability. Keyword research, on-page structure, and compelling copy — all in one.</p>
+      <span class="service-arrow">→</span>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="portfolio-intro">
+    <div>
+      <p class="section-label">Portfolio</p>
+      <h2 class="section-title">Featured writing samples.</h2>
+    </div>
+  </div>
+
+  <div class="articles-grid">
+
+    <!-- Article 1 -->
+    <div class="article-card">
+      <div class="article-header">
+        <span class="article-niche">Marketing & SEO</span>
+        <div class="article-title">5 Digital Marketing Trends You Can't Ignore in 2025</div>
+        <p class="article-excerpt">A deep-dive into the shifts reshaping how brands attract, engage, and convert their audiences this year.</p>
+      </div>
+      <div class="article-body">
+        <p>Marketing in 2025 is no longer about shouting louder than your competitors — it's about showing up smarter. The brands winning today aren't necessarily the ones with the biggest budgets. They're the ones who understand how their audience thinks, what they search, and why they buy.</p>
+        <p>Three trends are defining the landscape right now. First, zero-click search is forcing marketers to rethink their SEO strategy entirely. When Google answers the question before anyone visits your site, your content needs to do something deeper — build authority, not just traffic. Second, short-form video has moved from social experiment to full-funnel sales tool. Brands using authentic, value-first video content are seeing conversion rates traditional ads can't touch. Third, personalization at scale — powered by AI — is making mass marketing feel one-to-one, and customers are responding.</p>
+        <p>The bottom line? Adaptability is the new competitive advantage. The businesses investing in quality content and smart strategy today are building an asset that compounds — one that pays dividends long after a paid campaign turns off.</p>
+      </div>
+      <div class="article-footer">
+        <span>📖 6 min read · SEO Article</span>
+        <span class="read-more">Full Piece →</span>
+      </div>
+    </div>
+
+    <!-- Article 2 -->
+    <div class="article-card">
+      <div class="article-header">
+        <span class="article-niche">Technology</span>
+        <div class="article-title">How AI Is Changing the Way We Create Content — And What It Still Can't Do</div>
+        <p class="article-excerpt">AI tools are everywhere. But here's why the human behind the keyboard still matters more than ever.</p>
+      </div>
+      <div class="article-body">
+        <p>Every week, a new AI tool promises to write your blog posts, draft your emails, and run your content strategy — all without a human in the room. And look, some of these tools are genuinely impressive. They're fast, they're consistent, and they never ask for a deadline extension.</p>
+        <p>But here's what they consistently get wrong: nuance, originality, and voice. AI can generate a passable article about content strategy. It cannot write the article that only you could write — the one with a real insight, an unexpected angle, or a sentence that makes someone stop scrolling and think. That kind of writing requires lived experience, critical judgment, and a genuine understanding of what the reader actually needs to hear.</p>
+        <p>The best content in 2025 is being made by writers who know how to use AI as a research assistant and first-draft accelerator — while bringing their own intelligence, empathy, and creativity to everything that actually matters. Tools change. Great storytelling doesn't.</p>
+      </div>
+      <div class="article-footer">
+        <span>📖 7 min read · Blog Post</span>
+        <span class="read-more">Full Piece →</span>
+      </div>
+    </div>
+
+    <!-- Article 3 -->
+    <div class="article-card">
+      <div class="article-header">
+        <span class="article-niche">Business & Copywriting</span>
+        <div class="article-title">Why Your SaaS Landing Page Isn't Converting (And How to Fix It)</div>
+        <p class="article-excerpt">Most SaaS landing pages say a lot. The best ones make one thing crystal clear. Here's the difference.</p>
+      </div>
+      <div class="article-body">
+        <p>You've got great software. You've got traffic. And yet — people are leaving without signing up. The problem is almost never the product. It's the words on the page.</p>
+        <p>The most common mistake SaaS companies make is writing about features instead of outcomes. Your visitor doesn't care that your platform has "advanced automation workflows." They care that they'll save 10 hours a week and never miss a follow-up again. One sentence speaks to their reality. The other sounds like a product manual.</p>
+        <p>Fix number one: lead with the transformation, not the tool. Fix number two: get specific. "Trusted by thousands of teams" is forgettable. "Used by 4,200+ marketing teams to cut content production time in half" is memorable — and credible. Fix number three: make the ask obvious. One CTA. One next step. One clear reason to click. That's what converts.</p>
+      </div>
+      <div class="article-footer">
+        <span>📖 5 min read · Copywriting</span>
+        <span class="read-more">Full Piece →</span>
+      </div>
+    </div>
+
+    <!-- Article 4 -->
+    <div class="article-card">
+      <div class="article-header">
+        <span class="article-niche">Social Media</span>
+        <div class="article-title">The LinkedIn Content Formula That Actually Builds an Audience</div>
+        <p class="article-excerpt">Most LinkedIn posts disappear into the feed. These ones don't — and here's the structural reason why.</p>
+      </div>
+      <div class="article-body">
+        <p>LinkedIn rewards content that starts a conversation — not content that performs for the algorithm. The irony is that when you write for real people, the algorithm tends to follow anyway.</p>
+        <p>The posts that consistently outperform have three things in common. They open with a line that earns the click to "see more" — a bold statement, a counterintuitive truth, or a relatable frustration. They deliver a specific, useful insight in the body — not generic advice, but something the reader can act on or think differently about. And they close with a question that invites real responses, not just reactions.</p>
+        <p>Consistency beats virality every time on LinkedIn. Showing up three times a week with focused, honest content about your field builds more trust than one post that blows up and then disappears. Play the long game. Your audience is paying more attention than the analytics show.</p>
+      </div>
+      <div class="article-footer">
+        <span>📖 4 min read · Social Media</span>
+        <span class="read-more">Full Piece →</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-left">
+    <div class="about-quote-block">
+      <blockquote>"Good writing is the difference between a brand people scroll past and a brand people remember."</blockquote>
+      <cite>— Muhammad Hosni, Content Writer</cite>
+    </div>
+    <div class="skills-list">
+      <span class="skill-tag">SEO Writing</span>
+      <span class="skill-tag">Blog Articles</span>
+      <span class="skill-tag">Ad Copywriting</span>
+      <span class="skill-tag">Social Media</span>
+      <span class="skill-tag">Marketing Content</span>
+      <span class="skill-tag">Tech Writing</span>
+      <span class="skill-tag">Brand Voice</span>
+      <span class="skill-tag">Content Strategy</span>
+    </div>
+  </div>
+
+  <div class="about-right">
+    <p class="section-label">About Me</p>
+    <h2 class="section-title">A writer who thinks like a marketer.</h2>
+    <div class="about-text" style="margin-top: 1.8rem;">
+      <p>I'm Muhammad Hosni, a freelance content writer specializing in Marketing, Business, and Technology. I craft SEO-optimized articles, compelling ad copy, and social media content that drives real results. My goal is simple: turn your brand's message into words that connect and convert.</p>
+      <p>Over the past year, I've developed a writing process that balances creativity with strategy — every piece I write starts with understanding the audience, not just the brief. I believe the best content doesn't just fill a page; it earns attention, builds trust, and moves people to act.</p>
+      <p>Whether you need a long-form article that ranks on Google, ad copy that cuts through the noise, or a social media presence worth following — I'm here to make it happen.</p>
+    </div>
+    <a href="#contact" class="btn-primary" style="margin-top: 2rem; display:inline-block;">Let's Work Together →</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">Get in Touch</p>
+  <h2 class="section-title">Ready to create content that actually works?</h2>
+  <p class="contact-sub" style="margin-top: 1rem;">Whether you have a project in mind or just want to explore ideas — I'd love to hear from you.</p>
+
+  <div class="contact-methods">
+    <a href="mailto:muhammadhosniarafa93@gmail.com" class="contact-chip">
+      <span>✉️</span> muhammadhosniarafa93@gmail.com
+    </a>
+    <a href="tel:+201040500250" class="contact-chip">
+      <span>📞</span> +20 104 050 0250
+    </a>
+  </div>
+
+  <a href="mailto:muhammadhosniarafa93@gmail.com" class="btn-primary">Send Me a Message</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <strong>Muhammad Hosni</strong> · Freelance Content Writer · All rights reserved.</p>
+</footer>
+
+</body>
+</html>
